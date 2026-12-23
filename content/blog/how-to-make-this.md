@@ -208,5 +208,4 @@ branch and the site will be deployed by the Action we set up earlier! You'll be
 able to view it at https://\<username\>.github.io
 
 If you have questions about anything, the code
-[is here](https://github.com/stephentuso/stephentuso.github.io), or leave a
-comment below!
+[is here](https://github.com/stephentuso/stephentuso.github.io)!

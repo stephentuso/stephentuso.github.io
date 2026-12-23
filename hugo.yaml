@@ -1,5 +1,5 @@
 baseURL: https://stephentuso.com/
-languageCode: en-us
+locale: en-us
 title: Stephen Tuso
 theme: PaperMod
 markup:
@@ -9,11 +9,9 @@ markup:
   highlight:
     noClasses: false
 
-disqusShortname: stephentuso
 googleAnalytics: G-WE40RSXBYG
 
 params:
-  comments: true
   ShowCodeCopyButtons: true
   homeInfoParams:
     Title: Hello there
