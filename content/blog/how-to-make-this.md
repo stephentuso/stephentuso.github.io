@@ -12,6 +12,9 @@ tags:
   - Tutorial
 ---
 
+> Updated December 23, 2026 to work with the latest versions of Hugo, PaperMod,
+> and the GitHub Actions used below
+
 As is tradition, the first post must explain how the blog was set up.
 
 ## What and Why
@@ -59,7 +62,7 @@ appropriate values:
 
 ```yaml
 baseURL: https://<yourusername>.github.io/
-languageCode: en-us
+locale: en-us
 title: My Site
 theme: PaperMod
 ```
@@ -106,7 +109,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.115.4
+      HUGO_VERSION: 0.173.0
     steps:
       - name: Install Hugo CLI
         run: |
@@ -115,12 +118,12 @@ jobs:
       - name: Install Dart Sass
         run: sudo snap install dart-sass
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           submodules: recursive
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v3
+        uses: actions/configure-pages@v6
       - name: Install Node.js dependencies
         run:
           "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci ||
@@ -135,7 +138,7 @@ jobs:
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v2
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
@@ -149,13 +152,13 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v2
+        uses: actions/deploy-pages@v5
 ```
 
 That was just the suggested workflow from GitHub, I only had to update the Hugo
-version, which you may need to do as well. It's somewhat self explanatory, but
-it just installs Hugo and its dependencies, builds the site, and pushes to
-Pages.
+and action versions, which you may need to do as well. It's somewhat self
+explanatory, but it just installs Hugo and its dependencies, builds the site,
+and pushes to Pages.
 
 ### Content
 
